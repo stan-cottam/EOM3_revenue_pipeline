@@ -34,6 +34,13 @@ Copy the block below once for every fault you fixed.
 - **Fix:** changed the regex string to be case insensitive, to not care what is between 'store' and the digits (a dash, a space, or nothing) and to be able to read single or multiple digits.    Also gave the to_datetime method a format to match the dates.
 - **Prevention:** A try/except block, that prints an error if the regex conversion does not find a value.
 
+### Fault 3
+
+- **Symptom:** Updated revenue targets appearing in their own row with duplicate id and month. Message = Finance, 08:25
+- **Root cause:** new logic for updating targets within month has not been implemented in the clean_targets function of the transform.py script
+- **Fix:** added a submitted date column to the dataframe - sort by these submitted dates. wherever multiple rows have duplicated store ids and month starts, drop the duplicates, keeping the last one. keeping the last ensures that the target with the most recent submitted date will be used due to the sort performed before. Now drop the submitted date column as no longer needed
+- **Prevention:** check that the number of rows before and after this transformation matches.
+
 ## Checks after the fixes
 
 Paste the last lines that `python run_pipeline.py` prints on its second run, and the summary line
