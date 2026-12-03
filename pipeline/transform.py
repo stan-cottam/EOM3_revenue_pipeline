@@ -37,6 +37,7 @@ def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
 def add_targets(summary: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
     """Put each store and month's target next to its revenue, with revenue as a % of target."""
     report = summary.merge(targets, on=["store_id", "month"], how="left")
+    report["target_gbp"]
     report["pct_of_target"] = (report["revenue"] / report["target_gbp"] * 100).round(1)
     report["revenue"] = report["revenue"].round(2)
     return report.sort_values(["month", "store_id"]).reset_index(drop=True)
