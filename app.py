@@ -12,8 +12,6 @@ st.title("Store revenue against target")
 
 report = pd.read_csv(ROOT / "data" / "snapshot" / "store_monthly_revenue.csv", parse_dates=["month"])
 
-st.dataframe(report)
-
 store = st.selectbox("Store", sorted(report["store_id"].unique()))
 store_report = report[report["store_id"] == store].sort_values("month")
 

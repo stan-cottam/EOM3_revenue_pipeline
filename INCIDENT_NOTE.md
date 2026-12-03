@@ -41,6 +41,13 @@ Copy the block below once for every fault you fixed.
 - **Fix:** added a submitted date column to the dataframe - sort by these submitted dates. wherever multiple rows have duplicated store ids and month starts, drop the duplicates, keeping the last one. keeping the last ensures that the target with the most recent submitted date will be used due to the sort performed before. Now drop the submitted date column as no longer needed
 - **Prevention:** check that the number of rows before and after this transformation matches.
 
+### Fault 4
+
+- **Symptom:** The reported total revenue for april is less that expected. Message = Store 1 manager, 08:40
+- **Root cause:** The sql block in extract.py gives the end date as the 30th of april inclusively. This means that any payments made on that day are exluded from the data.
+- **Fix:** replace this conditional with an exclusive operator on the next day, done by casting the end string back to a date and adding 1 to it. This can be seen in checks.py.
+- **Prevention:** Always check edge conditions when creating logic using bounds.
+
 ## Checks after the fixes
 
 Paste the last lines that `python run_pipeline.py` prints on its second run, and the summary line
