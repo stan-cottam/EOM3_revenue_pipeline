@@ -62,9 +62,31 @@ Paste the last lines that `python run_pipeline.py` prints on its second run, and
 from `pytest`.
 
 ```
-(paste here)
+#--run_pipeline output------------------------------------------------------
+Extracted 14414 payments and 7 target rows
+ store_id      month  revenue  payments  unreturned  target_gbp  pct_of_target
+        1 2007-02-01  4136.19       981           0        4000          103.4
+        2 2007-02-01  4215.65      1035           0        4100          102.8
+        1 2007-03-01 11826.23      2777           0       12000           98.6
+        2 2007-03-01 12060.33      2867           1       11800          102.2
+        1 2007-04-01 14423.39      3361           0       14000          103.0
+        2 2007-04-01 14136.07      3393           0       14500           97.5
+Loaded 6 rows into sc_store_monthly_revenue
+Loaded: £60,797.86 from 14,414 payments
+Source: £60,797.86 from 14,414 payments
+Totals match the source: True
+
+#--pytest output------------------------------------------------------
+tests/test_transform.py::test_clean_payments_adds_the_month PASSED       [ 16%]
+tests/test_transform.py::test_summarise_counts_payments_per_store_and_month PASSED [ 33%]
+tests/test_transform.py::test_clean_targets_reads_the_store_number PASSED [ 50%]
+tests/test_transform.py::test_add_targets_works_out_the_percentage PASSED [ 66%]
+tests/test_transform.py::test_clean_targets_reads_dates_day_first PASSED [ 83%]
+tests/test_transform.py::test_clean_targets_reads_every_store_format PASSED [100%]
+
+============================== 6 passed in 0.84s ==============================
 ```
 
 ## Anything still open
 
-Faults you suspect but didn't fix, or questions you would ask the business.
+Ran out of time for fault 6, and last 2 pytests. 
