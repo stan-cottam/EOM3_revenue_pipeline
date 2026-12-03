@@ -41,12 +41,20 @@ Copy the block below once for every fault you fixed.
 - **Fix:** added a submitted date column to the dataframe - sort by these submitted dates. wherever multiple rows have duplicated store ids and month starts, drop the duplicates, keeping the last one. keeping the last ensures that the target with the most recent submitted date will be used due to the sort performed before. Now drop the submitted date column as no longer needed
 - **Prevention:** check that the number of rows before and after this transformation matches.
 
+
 ### Fault 4
 
 - **Symptom:** The reported total revenue for april is less that expected. Message = Store 1 manager, 08:40
 - **Root cause:** The sql block in extract.py gives the end date as the 30th of april inclusively. This means that any payments made on that day are exluded from the data.
 - **Fix:** replace this conditional with an exclusive operator on the next day, done by casting the end string back to a date and adding 1 to it. This can be seen in checks.py.
 - **Prevention:** Always check edge conditions when creating logic using bounds.
+
+### Fault 5
+
+- **Symptom:** Payment missing for unreturned rental in March. Message = Customer services, 09:05
+- **Root cause:** The clean_payments function in the transform.py script contains the line `payments = payments.dropna()` This drops any rows where any value is null, however this included a null return date which just means the product has not yet been returned and is not a data error.
+- **Fix:** pass a subset of a list of column names into the dropna method. this means that only rows where the null is in one of these columns will be dropped.
+- **Prevention:** never dropna without being sure that nulls are not being used as flags or similar.
 
 ## Checks after the fixes
 
