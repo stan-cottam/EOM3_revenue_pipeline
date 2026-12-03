@@ -23,16 +23,16 @@ Copy the block below once for every fault you fixed.
 ### Fault 1
 
 - **Symptom:** Every value in the dashboard was doubled. Message = Operations, 07:45.
-- **Root cause:** in the load.py file, the 'if_exists' parameter of the .to_sql method is set ="append". This means that when the pipeline is ran, duplicate data is added to the end of the database. This doubled the figures displayed as two copies of the data are being summed/counted
+- **Root cause:** in the load_table function of the load.py file, the 'if_exists' parameter of the .to_sql method is set ="append". This means that when the pipeline is ran, duplicate data is added to the end of the database. This doubled the figures displayed as two copies of the data are being summed/counted
 - **Fix:** changed the if_exists paramter to replace. 
 - **Prevention:** a test, a check or a habit that would catch this next time.
 
 ### Fault 2
 
 - **Symptom:** missing revenue targets. Message = Finance, 08:20.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Root cause:** in the clean targets function, in the transform file; the regex to find the store name from the csv was not able to match the varying format of the store_targets.csv. The to_datetime method also did not pass a format making the conversion ambiguous.
+- **Fix:** changed the regex string to be case insensitive, to not care what is between 'store' and the digits (a dash, a space, or nothing) and to be able to read single or multiple digits.    Also gave the to_datetime method a format to match the dates.
+- **Prevention:** A try/except block, that prints an error if the regex conversion does not find a value.
 
 ## Checks after the fixes
 
